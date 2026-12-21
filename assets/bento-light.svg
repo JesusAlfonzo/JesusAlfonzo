@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-label="Jesus Alfonzo — GitHub Bento Overview">
+  <title>Jesus Alfonzo (@JesusAlfonzo) — Full-Stack Developer</title>
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+    }
+    .label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .name {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    .role {
+      font-size: 13.5px;
+      font-weight: 400;
+    }
+    .body {
+      font-size: 12.5px;
+      font-weight: 400;
+    }
+    .metric {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .repo-name {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .repo-desc {
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .stack-item {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .tiny {
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .micro {
+      font-size: 10px;
+      font-weight: 400;
+    }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="840" height="480" rx="16" fill="#ffffff" />
+
+  <!-- Card 1 (2 cols, row 1): Perfil / Now -->
+  <g id="card-profile">
+    <rect x="16" y="16" width="534" height="204" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+    <text x="36" y="42" class="mono label" fill="#71717a">PERFIL · NOW</text>
+    <text x="530" y="42" text-anchor="end" class="mono tiny" fill="#52525b">@JesusAlfonzo</text>
+
+    <text x="36" y="84" class="sans name" fill="#09090b">Jesus Alfonzo</text>
+    <text x="36" y="106" class="sans role" fill="#52525b">Full-Stack Developer</text>
+
+    <line x1="36" y1="128" x2="530" y2="128" stroke="#e4e4e7" stroke-width="1" />
+
+    <text x="36" y="156" class="sans body" fill="#09090b">Construyendo ERP-IDI con TypeScript, Node.js, PostgreSQL y Redis.</text>
+    <text x="36" y="178" class="sans body" fill="#52525b">Manteniendo plataformas web en Astro y servicios backend en Go.</text>
+  </g>
+
+  <!-- Card 2 (1 col, row 1): Actividad -->
+  <g id="card-activity">
+    <rect x="564" y="16" width="260" height="204" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+    <text x="584" y="42" class="mono label" fill="#71717a">ACTIVIDAD</text>
+    <text x="804" y="42" text-anchor="end" class="mono micro" fill="#71717a">37 repos</text>
+
+    <text x="584" y="82" class="mono metric" fill="#09090b">26</text>
+    <text x="584" y="100" class="sans micro" fill="#52525b">commits recientes</text>
+
+    <line x1="584" y1="112" x2="804" y2="112" stroke="#e4e4e7" stroke-width="1" />
+
+    <text x="584" y="128" class="mono tiny" fill="#09090b">TypeScript</text>
+    <text x="804" y="128" text-anchor="end" class="mono tiny" fill="#71717a">91%</text>
+    <rect x="584" y="133" width="220" height="4" rx="2" fill="#e4e4e7" />
+    <rect x="584" y="133" width="200" height="4" rx="2" fill="#09090b" />
+
+    <text x="584" y="149" class="mono tiny" fill="#09090b">Go</text>
+    <text x="804" y="149" text-anchor="end" class="mono tiny" fill="#71717a">3%</text>
+    <rect x="584" y="154" width="220" height="4" rx="2" fill="#e4e4e7" />
+    <rect x="584" y="154" width="7" height="4" rx="2" fill="#3f3f46" />
+
+    <text x="584" y="170" class="mono tiny" fill="#09090b">JavaScript</text>
+    <text x="804" y="170" text-anchor="end" class="mono tiny" fill="#71717a">2%</text>
+    <rect x="584" y="175" width="220" height="4" rx="2" fill="#e4e4e7" />
+    <rect x="584" y="175" width="6" height="4" rx="2" fill="#71717a" />
+
+    <text x="584" y="191" class="mono tiny" fill="#09090b">HTML</text>
+    <text x="804" y="191" text-anchor="end" class="mono tiny" fill="#71717a">2%</text>
+    <rect x="584" y="196" width="220" height="4" rx="2" fill="#e4e4e7" />
+    <rect x="584" y="196" width="6" height="4" rx="2" fill="#a1a1aa" />
+  </g>
+
+  <!-- Card 3 (2 cols, row 2): Proyectos Activos -->
+  <g id="card-projects">
+    <rect x="16" y="234" width="534" height="230" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+    <text x="36" y="260" class="mono label" fill="#71717a">PROYECTOS ACTIVOS</text>
+    <text x="530" y="260" text-anchor="end" class="mono micro" fill="#71717a">GitHub · Recientes</text>
+
+    <text x="36" y="290" class="sans repo-name" fill="#09090b">ERP-IDI</text>
+    <text x="436" y="289" text-anchor="end" class="mono micro" fill="#71717a">Dic 2026</text>
+    <rect x="446" y="277" width="84" height="18" rx="5" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+    <text x="488" y="289" text-anchor="middle" class="mono micro" fill="#52525b">TypeScript</text>
+    <text x="36" y="310" class="sans repo-desc" fill="#52525b">ERP para el Instituto de Inmunologia Dr. Nicolas E. Bianco U.C.V.</text>
+    <line x1="36" y1="322" x2="530" y2="322" stroke="#e4e4e7" stroke-width="1" />
+
+    <text x="36" y="350" class="sans repo-name" fill="#09090b">IDI</text>
+    <text x="470" y="349" text-anchor="end" class="mono micro" fill="#71717a">Dic 2026</text>
+    <rect x="480" y="337" width="50" height="18" rx="5" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+    <text x="505" y="349" text-anchor="middle" class="mono micro" fill="#52525b">Astro</text>
+    <text x="36" y="370" class="sans repo-desc" fill="#52525b">Landing Page para el Instituto de Inmunologia Dr. Nicolas E. Bianco…</text>
+    <line x1="36" y1="382" x2="530" y2="382" stroke="#e4e4e7" stroke-width="1" />
+
+    <text x="36" y="410" class="sans repo-name" fill="#09090b">casa</text>
+    <text x="436" y="409" text-anchor="end" class="mono micro" fill="#71717a">Nov 2026</text>
+    <rect x="446" y="397" width="84" height="18" rx="5" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+    <text x="488" y="409" text-anchor="middle" class="mono micro" fill="#52525b">TypeScript</text>
+    <text x="36" y="430" class="sans repo-desc" fill="#52525b">Sistema para el control de ventas en casa</text>
+    
+  </g>
+
+  <!-- Card 4 (1 col, row 2): Stack & Entorno -->
+  <g id="card-stack">
+    <rect x="564" y="234" width="260" height="230" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+    <text x="584" y="260" class="mono label" fill="#71717a">STACK &amp; ENTORNO</text>
+    <line x1="584" y1="270" x2="804" y2="270" stroke="#e4e4e7" stroke-width="1" />
+
+    <text x="584" y="286" class="mono stack-item" fill="#09090b">TypeScript</text>
+    <text x="804" y="286" text-anchor="end" class="mono micro" fill="#71717a">lang</text>
+
+    <text x="584" y="311" class="mono stack-item" fill="#09090b">Next.js</text>
+    <text x="804" y="311" text-anchor="end" class="mono micro" fill="#71717a">web</text>
+
+    <text x="584" y="336" class="mono stack-item" fill="#09090b">Node.js</text>
+    <text x="804" y="336" text-anchor="end" class="mono micro" fill="#71717a">runtime</text>
+
+    <text x="584" y="361" class="mono stack-item" fill="#09090b">Go</text>
+    <text x="804" y="361" text-anchor="end" class="mono micro" fill="#71717a">lang</text>
+
+    <text x="584" y="386" class="mono stack-item" fill="#09090b">PostgreSQL</text>
+    <text x="804" y="386" text-anchor="end" class="mono micro" fill="#71717a">db</text>
+
+    <text x="584" y="411" class="mono stack-item" fill="#09090b">Docker</text>
+    <text x="804" y="411" text-anchor="end" class="mono micro" fill="#71717a">infra</text>
+
+    <text x="584" y="436" class="mono stack-item" fill="#09090b">Linux</text>
+    <text x="804" y="436" text-anchor="end" class="mono micro" fill="#71717a">os</text>
+  </g>
+</svg>
