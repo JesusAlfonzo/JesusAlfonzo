@@ -1,26 +1,22 @@
-# Hola, Soy Jesus Alfonzo - Nieve
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+  <img alt="Jesus Alfonzo (@JesusAlfonzo) — Backend &amp; Full-Stack Developer" src="./assets/banner-light.svg" width="800" />
+</picture>
 
-### Un desarrollador backend principiante
+## Now
 
-- 🔭 Actualmente Estoy Trabajando En:  **Un ERP con TypeScript y Node.JS**
+- Desarrollando [ERP-IDI](https://github.com/JesusAlfonzo/ERP-IDI), un sistema ERP contenerizado con TypeScript, Node.js, PostgreSQL y Redis para la operación interna del Instituto de Inmunología (UCV).
+- Manteniendo la plataforma web del [IDI](https://github.com/JesusAlfonzo/IDI) con Astro y Tailwind CSS, enfocada en rendimiento estático y generación de documentos en cliente.
+- Profundizando en arquitectura backend, estructuras de datos, colas de procesamiento y servicios en TypeScript, FastAPI y Go.
 
-- 🌱 Estoy Aprendiendo:  **C#, TypeScript, Next.Js, FastAPI**
+## Selected Projects
 
-- 👯 Quisiera Colaborar en Proyectos de:  **Open Source**
+| Proyecto | Qué resuelve | Stack |
+| :--- | :--- | :--- |
+| [ERP-IDI](https://github.com/JesusAlfonzo/ERP-IDI) | Centraliza la gestión operativa y administrativa del Instituto de Inmunología (UCV) con actualizaciones en tiempo real y procesamiento en segundo plano. | TypeScript, Express, Next.js, Prisma, PostgreSQL, Redis, Docker |
+| [IDI](https://github.com/JesusAlfonzo/IDI) | Portal institucional y catálogo digital de servicios del Instituto de Inmunología (UCV) con exportación de documentos en PDF desde el navegador. | Astro, TypeScript, Tailwind CSS, Vercel |
 
-- 🤝 Necesito Ayuda para:  **Aprender Algoritmos de Programación**
+---
 
-- 💬 Preguntame Sobre:  **React, Next.js y Mr. Robot**
-
-- 📫 Como Contactarme ?:  **jesusalfonzo.code@gmail.com**
-
-- ⚡ Fun fact:  **Aunque estoy a punto de graduarme (TSU) llevo 4 años programando**
-
-<h3 align="left">Mis Redes:</h3>
-<p align="left">
-<a href="https://github.com/JesusAlfonzo" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg" alt="JesusAlfonzo" height="30" width="40" /></a>
-<a href="https://instagram.com/jesus_alfxnzor" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="jesus_alfxnzor" height="30" width="40" /></a>
-</p>
-
-<h3 align="left">Lenguajes y Herramientas:</h3>
-<p align="left"> <a href="https://developer.mozilla.org/en-US/docs/Web/bash" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=bash" alt="bash" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/bootstrap" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=bootstrap" alt="bootstrap" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/css3" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=css" alt="css3" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/docker" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=docker" alt="docker" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/express" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=express" alt="express" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/figma" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=figma" alt="figma" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/git" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=git" alt="git" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/html5" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=html" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/javascript" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=js" alt="javascript" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/laravel" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=laravel" alt="laravel" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/linux" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=linux" alt="linux" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/mysql" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=mysql" alt="mysql" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/nestjs" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=nestjs" alt="nestjs" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/nextjs" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=nextjs" alt="nextjs" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/nginx" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=nginx" alt="nginx" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/nodejs" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=nodejs" alt="nodejs" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/php" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=php" alt="php" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/postgresql" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=postgres" alt="postgresql" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/postman" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=postman" alt="postman" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/python" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=py" alt="python" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/react" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=react" alt="react" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/tailwind" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=tailwind" alt="tailwind" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/typescript" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=ts" alt="typescript" width="40" height="40"/> </a></p>
+[Portfolio](https://jesusalfonzo.me) · [LinkedIn](https://linkedin.com/in/jesusalfonzo) · [Email](mailto:jesusalfonzo.code@gmail.com)

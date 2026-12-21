@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160" role="img" aria-label="Jesus Alfonzo (@JesusAlfonzo) — Backend &amp; Full-Stack Developer">
+  <title>Jesus Alfonzo (@JesusAlfonzo) — Backend &amp; Full-Stack Developer</title>
+  <style>
+    .mono {
+      font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    }
+    .name {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      fill: #E6EDF3;
+    }
+    .handle {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      fill: #8B949E;
+    }
+    .role {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      fill: #8B949E;
+    }
+    .rule {
+      stroke: #30363D;
+      stroke-width: 1;
+    }
+    .accent {
+      fill: #E6EDF3;
+    }
+  </style>
+
+  <!-- Top hairline -->
+  <line x1="0" y1="20" x2="800" y2="20" class="rule" />
+
+  <!-- Editorial mark & handle -->
+  <rect x="0" y="54" width="3" height="52" class="accent" />
+  <text x="20" y="76" class="mono name">Jesus Alfonzo</text>
+  <text x="798" y="72" text-anchor="end" class="mono handle">@JesusAlfonzo</text>
+
+  <!-- Positioning line -->
+  <text x="20" y="103" class="mono role">Backend &amp; Full-Stack Developer</text>
+
+  <!-- Bottom hairline -->
+  <line x1="0" y1="140" x2="800" y2="140" class="rule" />
+</svg>
