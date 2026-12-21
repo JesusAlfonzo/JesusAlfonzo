@@ -1,54 +1,82 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 const ASSETS_DIR = path.join(ROOT_DIR, "assets");
+const FONTS_DIR = path.join(ASSETS_DIR, "fonts");
 
 const OWNER = process.env.GITHUB_REPOSITORY_OWNER || "JesusAlfonzo";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 
 const PROFILE = {
-  name: "Jesus Alfonzo",
+  name: "Jesús Alfonzo",
   handle: `@${OWNER}`,
   role: "Full-Stack Developer",
-  nowLine1: "Construyendo ERP-IDI con TypeScript, Node.js, PostgreSQL y Redis.",
-  nowLine2: "Manteniendo plataformas web en Astro y servicios backend en Go.",
+  location: "CARACAS, VE · UTC-4",
+  now: "ERP-IDI (TypeScript, Node.js, PostgreSQL) y plataformas web en Astro.",
 };
 
-const STACK = [
-  { name: "TypeScript", kind: "lang" },
-  { name: "Next.js", kind: "web" },
-  { name: "Node.js", kind: "runtime" },
-  { name: "Go", kind: "lang" },
-  { name: "PostgreSQL", kind: "db" },
-  { name: "Docker", kind: "infra" },
-  { name: "Linux", kind: "os" },
+// Optional overrides for repository descriptions rendered in 03 / WORK
+const CUSTOM_DESCRIPTIONS = {
+  "ERP-IDI": "ERP operativo y administrativo para el Instituto de Inmunología (UCV).",
+  IDI: "Portal web institucional del Instituto de Inmunología (UCV).",
+  casa: "Sistema web para el control y registro de ventas en casa.",
+};
+
+const STACK_COLUMNS = {
+  core: ["TypeScript", "Next.js", "Node.js", "Go"],
+  infra: ["PostgreSQL", "Docker", "Linux", "Redis"],
+};
+
+const LINK_MODULES = [
+  {
+    slug: "portfolio",
+    label: "PORTFOLIO",
+    icon: `<circle cx="7" cy="7" r="5.5" />
+      <path d="M1.5 7h11" />
+      <path d="M7 1.5a8.5 8.5 0 0 1 2.4 5.5A8.5 8.5 0 0 1 7 12.5a8.5 8.5 0 0 1-2.4-5.5A8.5 8.5 0 0 1 7 1.5z" />`,
+  },
+  {
+    slug: "linkedin",
+    label: "LINKEDIN",
+    icon: `<path d="M9.5 5.2a3.2 3.2 0 0 1 3.2 3.2v4.1h-2.1V8.4a1.1 1.1 0 0 0-2.2 0v4.1H6.3V8.4a3.2 3.2 0 0 1 3.2-3.2z" />
+      <rect x="1.5" y="5.5" width="2.1" height="7" />
+      <circle cx="2.55" cy="2.6" r="1.15" />`,
+  },
+  {
+    slug: "email",
+    label: "EMAIL",
+    icon: `<rect x="1.5" y="2.75" width="11" height="8.5" rx="1.2" />
+      <path d="M1.8 3.5L7 7.6l5.2-4.1" />`,
+  },
 ];
 
 const THEMES = {
   dark: {
-    bg: "#09090b",
-    card: "#18181b",
-    border: "#27272a",
-    textPrimary: "#fafafa",
-    textSecondary: "#a1a1aa",
-    textMuted: "#71717a",
-    track: "#27272a",
-    pillBg: "#09090b",
-    bars: ["#fafafa", "#d4d4d8", "#a1a1aa", "#71717a"],
+    bg: "#22272e",
+    border: "#444c56",
+    innerBorder: "#373e47",
+    textPrimary: "#cdd9e5",
+    textSecondary: "#768390",
+    textMuted: "#768390",
+    track: "#2d333b",
+    ink: "#cdd9e5",
+    barColors: ["#cdd9e5", "#768390", "#545d68", "#373e47"],
+    statusDot: "#57ab5a",
   },
   light: {
     bg: "#ffffff",
-    card: "#fafafa",
     border: "#e4e4e7",
+    innerBorder: "#e4e4e7",
     textPrimary: "#09090b",
     textSecondary: "#52525b",
     textMuted: "#71717a",
-    track: "#e4e4e7",
-    pillBg: "#ffffff",
-    bars: ["#09090b", "#3f3f46", "#71717a", "#a1a1aa"],
+    track: "#f4f4f5",
+    ink: "#09090b",
+    barColors: null,
+    statusDot: "#16a34a",
   },
 };
 
@@ -61,10 +89,15 @@ function escapeXml(value) {
     .replace(/'/g, "&apos;");
 }
 
-function truncate(value, maxLength) {
+function truncateWordSafe(value, maxLength) {
   const clean = String(value ?? "").replace(/\s+/g, " ").trim();
   if (clean.length <= maxLength) return clean;
-  return `${clean.slice(0, Math.max(0, maxLength - 1)).trimEnd()}…`;
+
+  const slice = clean.slice(0, Math.max(0, maxLength - 1));
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace > 0 ? slice.slice(0, lastSpace) : slice;
+  const trimmed = cut.replace(/[\s.,;:!?·\-–—(]+$/g, "");
+  return `${trimmed}…`;
 }
 
 function formatMonthYear(isoDate) {
@@ -73,6 +106,16 @@ function formatMonthYear(isoDate) {
   if (Number.isNaN(date.getTime())) return "";
   const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
   return `${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+function buildLast30DayKeys() {
+  const keys = [];
+  const now = new Date();
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - i));
+    keys.push(d.toISOString().slice(0, 10));
+  }
+  return keys;
 }
 
 function apiHeaders() {
@@ -95,15 +138,22 @@ async function fetchJson(url) {
   return res.json();
 }
 
-async function fetchGraphQLContributions(owner) {
+async function fetchGraphQLActivity30d(owner) {
   if (!TOKEN) return null;
+  const now = new Date();
+  const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 29));
   const query = `
-    query($login: String!) {
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
-        contributionsCollection {
-          totalCommitContributions
+        contributionsCollection(from: $from, to: $to) {
           contributionCalendar {
             totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
           }
         }
       }
@@ -116,43 +166,73 @@ async function fetchGraphQLContributions(owner) {
         ...apiHeaders(),
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ query, variables: { login: owner } }),
+      body: JSON.stringify({
+        query,
+        variables: {
+          login: owner,
+          from: from.toISOString(),
+          to: now.toISOString(),
+        },
+      }),
     });
     if (!res.ok) return null;
     const json = await res.json();
-    const collection = json?.data?.user?.contributionsCollection;
-    if (!collection) return null;
-    const total = collection.contributionCalendar?.totalContributions;
-    if (typeof total === "number") {
-      return { value: total, label: "contribuciones (12m)" };
+    const cal = json?.data?.user?.contributionsCollection?.contributionCalendar;
+    if (!cal) return null;
+
+    const byDate = new Map();
+    for (const week of cal.weeks || []) {
+      for (const day of week.contributionDays || []) {
+        byDate.set(day.date, day.contributionCount || 0);
+      }
     }
-    if (typeof collection.totalCommitContributions === "number") {
-      return { value: collection.totalCommitContributions, label: "commits (12m)" };
-    }
-    return null;
+    const keys = buildLast30DayKeys();
+    const daily = keys.map((k) => byDate.get(k) || 0);
+    const total =
+      typeof cal.totalContributions === "number"
+        ? cal.totalContributions
+        : daily.reduce((sum, n) => sum + n, 0);
+
+    return { value: total, label: "contribuciones", daily };
   } catch {
     return null;
   }
 }
 
-async function fetchRecentCommitsFallback(owner) {
+async function fetchRestActivity30d(owner) {
+  const keys = buildLast30DayKeys();
+  const byDate = new Map(keys.map((k) => [k, 0]));
   try {
     const events = await fetchJson(
       `https://api.github.com/users/${encodeURIComponent(owner)}/events/public?per_page=100`
     );
     if (!Array.isArray(events)) {
-      return { value: 0, label: "commits recientes" };
+      return { value: 0, label: "commits", daily: keys.map(() => 0) };
     }
-    let commits = 0;
+
+    let commitsTotal = 0;
     for (const ev of events) {
+      const dayKey = typeof ev.created_at === "string" ? ev.created_at.slice(0, 10) : "";
       if (ev.type === "PushEvent") {
-        const size = ev.payload?.size ?? ev.payload?.commits?.length ?? 1;
-        commits += Number(size) || 0;
+        const size = Number(ev.payload?.size ?? ev.payload?.commits?.length ?? 1) || 1;
+        commitsTotal += size;
+        if (byDate.has(dayKey)) {
+          byDate.set(dayKey, byDate.get(dayKey) + size);
+        }
+      } else if (byDate.has(dayKey)) {
+        byDate.set(dayKey, byDate.get(dayKey) + 1);
       }
     }
-    return { value: commits, label: "commits recientes" };
+
+    const daily = keys.map((k) => byDate.get(k) || 0);
+    const windowSum = daily.reduce((sum, n) => sum + n, 0);
+    return {
+      value: commitsTotal || windowSum,
+      label: "commits",
+      daily,
+    };
   } catch {
-    return { value: 0, label: "commits recientes" };
+    return { value: 0, label: "commits", daily: keys.map(() => 0) };
   }
 }
 
@@ -178,7 +258,6 @@ async function fetchLanguageDistribution(owner, activeRepos) {
     }
   }
 
-  // Fallback to primary repo languages if /languages calls were rate-limited
   if (totals.size === 0) {
     for (const repo of activeRepos) {
       if (repo.language) {
@@ -197,27 +276,72 @@ async function fetchLanguageDistribution(owner, activeRepos) {
     ];
   }
 
-  const sorted = Array.from(totals.entries())
+  return Array.from(totals.entries())
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4)
     .map(([name, bytes]) => ({
       name,
       percent: Math.max(1, Math.round((bytes / grandTotal) * 100)),
     }));
-
-  return sorted;
 }
 
-async function gatherGitHubData() {
-  const [user, repos, gqlMetric] = await Promise.all([
-    fetchJson(`https://api.github.com/users/${encodeURIComponent(OWNER)}`),
-    fetchJson(
-      `https://api.github.com/users/${encodeURIComponent(OWNER)}/repos?sort=pushed&direction=desc&per_page=30&type=owner`
-    ),
-    fetchGraphQLContributions(OWNER),
-  ]);
+const FALLBACK_DATA = {
+  publicRepos: 37,
+  activity: {
+    value: 26,
+    label: "commits",
+    daily: [2, 0, 3, 0, 2, 1, 2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 1, 0, 0, 6, 0, 0],
+  },
+  topRepos: [
+    {
+      name: "ERP-IDI",
+      description: CUSTOM_DESCRIPTIONS["ERP-IDI"],
+      language: "TypeScript",
+      updated: "Dic 2026",
+    },
+    {
+      name: "IDI",
+      description: CUSTOM_DESCRIPTIONS.IDI,
+      language: "Astro",
+      updated: "Dic 2026",
+    },
+    {
+      name: "casa",
+      description: CUSTOM_DESCRIPTIONS.casa,
+      language: "TypeScript",
+      updated: "Nov 2026",
+    },
+  ],
+  languages: [
+    { name: "TypeScript", percent: 91 },
+    { name: "Go", percent: 3 },
+    { name: "JavaScript", percent: 2 },
+    { name: "HTML", percent: 2 },
+  ],
+};
 
-  const activity = gqlMetric || (await fetchRecentCommitsFallback(OWNER));
+async function gatherGitHubData() {
+  let user;
+  let repos;
+  let gqlActivity;
+
+  try {
+    [user, repos, gqlActivity] = await Promise.all([
+      fetchJson(`https://api.github.com/users/${encodeURIComponent(OWNER)}`),
+      fetchJson(
+        `https://api.github.com/users/${encodeURIComponent(OWNER)}/repos?sort=pushed&direction=desc&per_page=30&type=owner`
+      ),
+      fetchGraphQLActivity30d(OWNER),
+    ]);
+  } catch (err) {
+    if (!TOKEN && /403|429/.test(String(err?.message))) {
+      console.warn("GitHub API rate limit reached without GITHUB_TOKEN; using cached fallback data.");
+      return FALLBACK_DATA;
+    }
+    throw err;
+  }
+
+  const activity = gqlActivity || (await fetchRestActivity30d(OWNER));
 
   const activeRepos = (Array.isArray(repos) ? repos : []).filter(
     (repo) =>
@@ -227,12 +351,17 @@ async function gatherGitHubData() {
       repo.name.toLowerCase() !== `${OWNER.toLowerCase()}.github.io`
   );
 
-  // Prefer active repos with descriptions when available, preserving recency order
-  const withDescription = activeRepos.filter((r) => Boolean(r.description?.trim()));
-  const withoutDescription = activeRepos.filter((r) => !r.description?.trim());
+  const withDescription = activeRepos.filter(
+    (r) => Boolean(CUSTOM_DESCRIPTIONS[r.name] || r.description?.trim())
+  );
+  const withoutDescription = activeRepos.filter(
+    (r) => !CUSTOM_DESCRIPTIONS[r.name] && !r.description?.trim()
+  );
+
   const topRepos = [...withDescription, ...withoutDescription].slice(0, 3).map((repo) => ({
     name: repo.name,
     description:
+      CUSTOM_DESCRIPTIONS[repo.name] ||
       repo.description?.trim() ||
       (repo.language ? `Proyecto activo desarrollado en ${repo.language}.` : "Repositorio activo."),
     language: repo.language || "Code",
@@ -249,72 +378,167 @@ async function gatherGitHubData() {
   };
 }
 
-function renderBentoSvg(data, theme) {
+async function loadEmbeddedFonts() {
+  const fontSpecs = [
+    { key: "sans400", family: "Geist Sans", weight: 400, file: "geist-sans-400.woff2" },
+    { key: "sans600", family: "Geist Sans", weight: 600, file: "geist-sans-600.woff2" },
+    { key: "mono400", family: "Geist Mono", weight: 400, file: "geist-mono-400.woff2" },
+    { key: "mono600", family: "Geist Mono", weight: 600, file: "geist-mono-600.woff2" },
+  ];
+
+  const entries = await Promise.all(
+    fontSpecs.map(async ({ key, family, weight, file }) => {
+      const buf = await readFile(path.join(FONTS_DIR, file));
+      const b64 = buf.toString("base64");
+      const css = `    @font-face {
+      font-family: '${family}';
+      font-style: normal;
+      font-weight: ${weight};
+      src: url(data:font/woff2;base64,${b64}) format('woff2');
+    }`;
+      return [key, css];
+    })
+  );
+
+  const map = Object.fromEntries(entries);
+  return {
+    allCss: entries.map(([, css]) => css).join("\n"),
+    monoCss: map.mono400,
+  };
+}
+
+function buildSparkline(daily, x0, y0, width, height) {
+  const points = Array.isArray(daily) && daily.length > 1 ? daily : Array(30).fill(0);
+  const maxVal = Math.max(1, ...points);
+  const stepX = width / (points.length - 1);
+
+  const coords = points.map((val, i) => {
+    const x = +(x0 + i * stepX).toFixed(1);
+    const y = +(y0 + height - (val / maxVal) * (height - 2) - 1).toFixed(1);
+    return [x, y];
+  });
+
+  const linePath = coords
+    .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`)
+    .join(" ");
+
+  const baselineY = +(y0 + height).toFixed(1);
+  const areaPath = `${linePath} L${coords[coords.length - 1][0]} ${baselineY} L${coords[0][0]} ${baselineY} Z`;
+
+  return { linePath, areaPath };
+}
+
+function renderBentoSvg(data, theme, fontCss) {
   const { publicRepos, activity, topRepos, languages } = data;
 
-  const langRows = languages
-    .map((lang, idx) => {
-      const yBase = 128 + idx * 21;
-      const barWidth = Math.max(6, Math.round((Math.min(lang.percent, 100) / 100) * 220));
-      const barColor = theme.bars[idx] || theme.bars[theme.bars.length - 1];
-      return `
-    <text x="584" y="${yBase}" class="mono tiny" fill="${theme.textPrimary}">${escapeXml(truncate(lang.name, 16))}</text>
-    <text x="804" y="${yBase}" text-anchor="end" class="mono tiny" fill="${theme.textMuted}">${lang.percent}%</text>
-    <rect x="584" y="${yBase + 5}" width="220" height="4" rx="2" fill="${theme.track}" />
-    <rect x="584" y="${yBase + 5}" width="${barWidth}" height="4" rx="2" fill="${barColor}" />`;
+  // Sparkline above language bar (x=580..816, y=104..124)
+  const spark = buildSparkline(activity.daily, 580, 104, 236, 20);
+
+  // Monochrome stacked language bar (width 236px, x=580..816, y=136)
+  const barTotalWidth = 236;
+  const barGap = 2;
+  const barOpacities = [1, 0.55, 0.32, 0.16];
+  const usableWidth = barTotalWidth - barGap * Math.max(0, languages.length - 1);
+  const percentSum = languages.reduce((sum, l) => sum + l.percent, 0) || 100;
+  const rawWidths = languages.map((l) =>
+    Math.max(4, Math.round((l.percent / percentSum) * usableWidth))
+  );
+  const widthDiff = rawWidths.reduce((a, b) => a + b, 0) - usableWidth;
+  if (rawWidths.length > 0) {
+    rawWidths[0] = Math.max(4, rawWidths[0] - widthDiff);
+  }
+
+  let cursorX = 580;
+  const langSegments = languages
+    .map((_, idx) => {
+      const segW = rawWidths[idx];
+      const x = cursorX;
+      cursorX += segW + barGap;
+      if (theme.barColors) {
+        const fill = theme.barColors[idx] ?? theme.barColors[theme.barColors.length - 1];
+        return `    <rect x="${x}" y="136" width="${segW}" height="4" rx="1" fill="${fill}" />`;
+      }
+      const opacity = barOpacities[idx] ?? 0.16;
+      return `    <rect x="${x}" y="136" width="${segW}" height="4" rx="1" fill="${theme.ink}" fill-opacity="${opacity}" />`;
     })
     .join("\n");
 
+  // 2x2 language legend grid below bar (col 1: 580..690, col 2: 706..816)
+  const langLegend = languages
+    .slice(0, 4)
+    .map((lang, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const colX = col === 0 ? 580 : 706;
+      const pctX = col === 0 ? 690 : 816;
+      const y = 164 + row * 22;
+      const dotAttrs = theme.barColors
+        ? `fill="${theme.barColors[idx] ?? theme.barColors[theme.barColors.length - 1]}"`
+        : `fill="${theme.ink}" fill-opacity="${barOpacities[idx] ?? 0.16}"`;
+      return `    <circle cx="${colX + 3}" cy="${y - 3.5}" r="3" ${dotAttrs} />
+    <text x="${colX + 12}" y="${y}" class="mono legend-name" fill="${theme.textSecondary}">${escapeXml(truncateWordSafe(lang.name, 11))}</text>
+    <text x="${pctX}" y="${y}" text-anchor="end" class="mono legend-pct" fill="${theme.textMuted}">${lang.percent}%</text>`;
+    })
+    .join("\n");
+
+  // PROYECTOS rows
   const projectRows = topRepos
     .map((repo, idx) => {
-      const rowY = 276 + idx * 60;
+      const y = 290 + idx * 62;
       const divider =
         idx < topRepos.length - 1
-          ? `<line x1="36" y1="${rowY + 46}" x2="530" y2="${rowY + 46}" stroke="${theme.border}" stroke-width="1" />`
+          ? `    <line x1="24" y1="${y + 38}" x2="532" y2="${y + 38}" stroke="${theme.innerBorder}" stroke-width="1" />`
           : "";
-      const langText = truncate(repo.language, 12);
-      const pillWidth = Math.max(46, langText.length * 6.8 + 16);
-      const pillX = 530 - pillWidth;
-      const dateX = pillX - 10;
-
+      const meta = [truncateWordSafe(repo.language, 14), repo.updated].filter(Boolean).join(" · ");
       return `
-    <text x="36" y="${rowY + 14}" class="sans repo-name" fill="${theme.textPrimary}">${escapeXml(truncate(repo.name, 28))}</text>
-    <text x="${dateX}" y="${rowY + 13}" text-anchor="end" class="mono micro" fill="${theme.textMuted}">${escapeXml(repo.updated)}</text>
-    <rect x="${pillX}" y="${rowY + 1}" width="${pillWidth}" height="18" rx="5" fill="${theme.pillBg}" stroke="${theme.border}" stroke-width="1" />
-    <text x="${pillX + pillWidth / 2}" y="${rowY + 13}" text-anchor="middle" class="mono micro" fill="${theme.textSecondary}">${escapeXml(langText)}</text>
-    <text x="36" y="${rowY + 34}" class="sans repo-desc" fill="${theme.textSecondary}">${escapeXml(truncate(repo.description, 68))}</text>
-    ${divider}`;
+    <text x="24" y="${y}" class="sans repo-name" fill="${theme.textPrimary}">${escapeXml(truncateWordSafe(repo.name, 26))}<tspan dx="10" class="mono meta" fill="${theme.textMuted}">${escapeXml(meta)}</tspan></text>
+    <text x="24" y="${y + 19}" class="sans repo-desc" fill="${theme.textSecondary}">${escapeXml(truncateWordSafe(repo.description, 74))}</text>
+${divider}`;
     })
     .join("\n");
 
-  const stackRows = STACK.map((item, idx) => {
-    const y = 286 + idx * 25;
-    return `
-    <text x="584" y="${y}" class="mono stack-item" fill="${theme.textPrimary}">${escapeXml(item.name)}</text>
-    <text x="804" y="${y}" text-anchor="end" class="mono micro" fill="${theme.textMuted}">${escapeXml(item.kind)}</text>`;
-  }).join("\n");
+  // 04 / STACK — 2 balanced columns (CORE at x=580, INFRA at x=706)
+  const coreItems = STACK_COLUMNS.core
+    .map(
+      (item, idx) =>
+        `    <text x="580" y="${318 + idx * 28}" class="mono stack-item" fill="${theme.textPrimary}">${escapeXml(item)}</text>`
+    )
+    .join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-label="${escapeXml(PROFILE.name)} — GitHub Bento Overview">
+  const infraItems = STACK_COLUMNS.infra
+    .map(
+      (item, idx) =>
+        `    <text x="706" y="${318 + idx * 28}" class="mono stack-item" fill="${theme.textPrimary}">${escapeXml(item)}</text>`
+    )
+    .join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-label="${escapeXml(PROFILE.name)} — GitHub Overview">
   <title>${escapeXml(PROFILE.name)} (${escapeXml(PROFILE.handle)}) — ${escapeXml(PROFILE.role)}</title>
   <style>
+${fontCss}
     .sans {
-      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-family: 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
     }
     .mono {
-      font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+      font-family: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
     }
     .label {
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+    }
+    .sublabel {
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
     }
     .name {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
     }
     .role {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 400;
     }
     .body {
@@ -336,82 +560,143 @@ function renderBentoSvg(data, theme) {
     }
     .stack-item {
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 400;
     }
-    .tiny {
-      font-size: 11px;
-      font-weight: 500;
+    .meta {
+      font-size: 10.5px;
+      font-weight: 400;
     }
-    .micro {
+    .legend-name {
+      font-size: 10.5px;
+      font-weight: 400;
+    }
+    .legend-pct {
       font-size: 10px;
       font-weight: 400;
     }
   </style>
 
-  <!-- Canvas -->
-  <rect width="840" height="480" rx="16" fill="${theme.bg}" />
+  <!-- Architectural frame -->
+  <rect x="0.5" y="0.5" width="839" height="479" rx="3" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />
 
-  <!-- Card 1 (2 cols, row 1): Perfil / Now -->
-  <g id="card-profile">
-    <rect x="16" y="16" width="534" height="204" rx="12" fill="${theme.card}" stroke="${theme.border}" stroke-width="1" />
-    <text x="36" y="42" class="mono label" fill="${theme.textMuted}">PERFIL · NOW</text>
-    <text x="530" y="42" text-anchor="end" class="mono tiny" fill="${theme.textSecondary}">${escapeXml(PROFILE.handle)}</text>
+  <!-- Structural 1px grid dividers -->
+  <line x1="0.5" y1="216" x2="839.5" y2="216" stroke="${theme.border}" stroke-width="1" />
+  <line x1="556" y1="0.5" x2="556" y2="479.5" stroke="${theme.border}" stroke-width="1" />
 
-    <text x="36" y="84" class="sans name" fill="${theme.textPrimary}">${escapeXml(PROFILE.name)}</text>
-    <text x="36" y="106" class="sans role" fill="${theme.textSecondary}">${escapeXml(PROFILE.role)}</text>
+  <!-- PERFIL -->
+  <g id="cell-profile">
+    <text x="24" y="34" class="mono label" fill="${theme.textMuted}">PERFIL</text>
+    <text x="532" y="34" text-anchor="end" class="mono label" fill="${theme.textMuted}">${escapeXml(PROFILE.location)}</text>
 
-    <line x1="36" y1="128" x2="530" y2="128" stroke="${theme.border}" stroke-width="1" />
+    <text x="24" y="88" class="sans name" fill="${theme.textPrimary}">${escapeXml(PROFILE.name)}</text>
+    <text x="24" y="112" class="sans role" fill="${theme.textSecondary}">${escapeXml(PROFILE.role)}<tspan dx="10" class="mono meta" fill="${theme.textMuted}">${escapeXml(PROFILE.handle)}</tspan></text>
 
-    <text x="36" y="156" class="sans body" fill="${theme.textPrimary}">${escapeXml(truncate(PROFILE.nowLine1, 68))}</text>
-    <text x="36" y="178" class="sans body" fill="${theme.textSecondary}">${escapeXml(truncate(PROFILE.nowLine2, 68))}</text>
+    <text x="24" y="158" class="sans body" fill="${theme.textSecondary}">${escapeXml(truncateWordSafe(PROFILE.now, 74))}</text>
+
+    <circle cx="27" cy="186" r="2.5" fill="${theme.statusDot}" />
+    <text x="36" y="189" class="mono label" fill="${theme.textMuted}">ACTIVO</text>
   </g>
 
-  <!-- Card 2 (1 col, row 1): Actividad -->
-  <g id="card-activity">
-    <rect x="564" y="16" width="260" height="204" rx="12" fill="${theme.card}" stroke="${theme.border}" stroke-width="1" />
-    <text x="584" y="42" class="mono label" fill="${theme.textMuted}">ACTIVIDAD</text>
-    <text x="804" y="42" text-anchor="end" class="mono micro" fill="${theme.textMuted}">${escapeXml(`${publicRepos} repos`)}</text>
+  <!-- MÉTRICAS -->
+  <g id="cell-metrics">
+    <text x="580" y="34" class="mono label" fill="${theme.textMuted}">MÉTRICAS</text>
+    <text x="816" y="34" text-anchor="end" class="mono label" fill="${theme.textMuted}">ÚLTIMOS 30D</text>
 
-    <text x="584" y="82" class="mono metric" fill="${theme.textPrimary}">${escapeXml(activity.value.toLocaleString("en-US"))}</text>
-    <text x="584" y="100" class="sans micro" fill="${theme.textSecondary}">${escapeXml(activity.label)}</text>
+    <text x="580" y="80" class="sans metric" fill="${theme.textPrimary}">${escapeXml(activity.value.toLocaleString("en-US"))}<tspan dx="10" class="mono meta" fill="${theme.textMuted}">${escapeXml(`${activity.label} · ${publicRepos} repos`)}</tspan></text>
 
-    <line x1="584" y1="112" x2="804" y2="112" stroke="${theme.border}" stroke-width="1" />
-${langRows}
+    <path d="${spark.areaPath}" fill="${theme.ink}" fill-opacity="0.06" />
+    <path d="${spark.linePath}" fill="none" stroke="${theme.ink}" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <rect x="580" y="136" width="${barTotalWidth}" height="4" rx="1" fill="${theme.track}" />
+${langSegments}
+
+${langLegend}
   </g>
 
-  <!-- Card 3 (2 cols, row 2): Proyectos Activos -->
-  <g id="card-projects">
-    <rect x="16" y="234" width="534" height="230" rx="12" fill="${theme.card}" stroke="${theme.border}" stroke-width="1" />
-    <text x="36" y="260" class="mono label" fill="${theme.textMuted}">PROYECTOS ACTIVOS</text>
-    <text x="530" y="260" text-anchor="end" class="mono micro" fill="${theme.textMuted}">GitHub · Recientes</text>
+  <!-- PROYECTOS -->
+  <g id="cell-work">
+    <text x="24" y="250" class="mono label" fill="${theme.textMuted}">PROYECTOS</text>
+    <text x="532" y="250" text-anchor="end" class="mono label" fill="${theme.textMuted}">RECIENTES</text>
 ${projectRows}
   </g>
 
-  <!-- Card 4 (1 col, row 2): Stack & Entorno -->
-  <g id="card-stack">
-    <rect x="564" y="234" width="260" height="230" rx="12" fill="${theme.card}" stroke="${theme.border}" stroke-width="1" />
-    <text x="584" y="260" class="mono label" fill="${theme.textMuted}">STACK &amp; ENTORNO</text>
-    <line x1="584" y1="270" x2="804" y2="270" stroke="${theme.border}" stroke-width="1" />
-${stackRows}
+  <!-- STACK -->
+  <g id="cell-stack">
+    <text x="580" y="250" class="mono label" fill="${theme.textMuted}">STACK</text>
+    <text x="816" y="250" text-anchor="end" class="mono label" fill="${theme.textMuted}">CORE E INFRA</text>
+
+    <text x="580" y="288" class="mono sublabel" fill="${theme.textMuted}">CORE</text>
+${coreItems}
+
+    <text x="706" y="288" class="mono sublabel" fill="${theme.textMuted}">INFRA</text>
+${infraItems}
   </g>
 </svg>
 `;
 }
 
+function renderLinkModuleSvg(mod, theme, monoFontCss) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="274" height="40" viewBox="0 0 274 40" role="img" aria-label="${escapeXml(mod.label)}">
+  <title>${escapeXml(mod.label)}</title>
+  <style>
+${monoFontCss}
+    .mono {
+      font-family: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+    .link-label {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+    .arrow {
+      font-size: 12px;
+      font-weight: 400;
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="273" height="39" rx="3" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />
+
+  <g transform="translate(14, 13)" fill="none" stroke="${theme.textSecondary}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      ${mod.icon}
+  </g>
+
+  <text x="36" y="24" class="mono link-label" fill="${theme.textPrimary}">${escapeXml(mod.label)}</text>
+  <text x="260" y="24" text-anchor="end" class="mono arrow" fill="${theme.textSecondary}">&#x2197;</text>
+</svg>
+`;
+}
+
 async function main() {
-  const data = await gatherGitHubData();
+  const [data, fonts] = await Promise.all([gatherGitHubData(), loadEmbeddedFonts()]);
   await mkdir(ASSETS_DIR, { recursive: true });
 
-  const darkSvg = renderBentoSvg(data, THEMES.dark);
-  const lightSvg = renderBentoSvg(data, THEMES.light);
+  const darkSvg = renderBentoSvg(data, THEMES.dark, fonts.allCss);
+  const lightSvg = renderBentoSvg(data, THEMES.light, fonts.allCss);
 
-  await Promise.all([
+  const writes = [
     writeFile(path.join(ASSETS_DIR, "bento-dark.svg"), darkSvg, "utf8"),
     writeFile(path.join(ASSETS_DIR, "bento-light.svg"), lightSvg, "utf8"),
-  ]);
+  ];
+
+  for (const mod of LINK_MODULES) {
+    writes.push(
+      writeFile(
+        path.join(ASSETS_DIR, `link-${mod.slug}-dark.svg`),
+        renderLinkModuleSvg(mod, THEMES.dark, fonts.monoCss),
+        "utf8"
+      ),
+      writeFile(
+        path.join(ASSETS_DIR, `link-${mod.slug}-light.svg`),
+        renderLinkModuleSvg(mod, THEMES.light, fonts.monoCss),
+        "utf8"
+      )
+    );
+  }
+
+  await Promise.all(writes);
 
   console.log(
-    `Generated assets/bento-dark.svg and assets/bento-light.svg for @${OWNER} (${data.publicRepos} repos, ${data.activity.value} ${data.activity.label}).`
+    `Generated bento SVGs (${(Buffer.byteLength(darkSvg, "utf8") / 1024).toFixed(1)} KB) and ${LINK_MODULES.length * 2} link modules for @${OWNER}.`
   );
 }
 
