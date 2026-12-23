@@ -111,10 +111,10 @@
     <text x="580" y="34" class="mono label" fill="#71717a">MÉTRICAS</text>
     <text x="816" y="34" text-anchor="end" class="mono label" fill="#71717a">ÚLTIMOS 30D</text>
 
-    <text x="580" y="80" class="sans metric" fill="#09090b">139<tspan dx="10" class="mono meta" fill="#71717a">contribuciones · 37 repos</tspan></text>
+    <text x="580" y="80" class="sans metric" fill="#09090b">135<tspan dx="10" class="mono meta" fill="#71717a">contribuciones · 37 repos</tspan></text>
 
-    <path d="M580 121.4 L588.1 121.8 L596.3 120.2 L604.4 119.8 L612.6 119 L620.7 121.4 L628.8 117.4 L637 123 L645.1 122.6 L653.2 123 L661.4 120.2 L669.5 123 L677.7 123 L685.8 123 L693.9 123 L702.1 123 L710.2 120.6 L718.3 117.8 L726.5 123 L734.6 123 L742.8 123 L750.9 119 L759 123 L767.2 122.2 L775.3 123 L783.4 105 L791.6 123 L799.7 123 L807.9 121 L816 123 L816 124 L580 124 Z" fill="#09090b" fill-opacity="0.06" />
-    <path d="M580 121.4 L588.1 121.8 L596.3 120.2 L604.4 119.8 L612.6 119 L620.7 121.4 L628.8 117.4 L637 123 L645.1 122.6 L653.2 123 L661.4 120.2 L669.5 123 L677.7 123 L685.8 123 L693.9 123 L702.1 123 L710.2 120.6 L718.3 117.8 L726.5 123 L734.6 123 L742.8 123 L750.9 119 L759 123 L767.2 122.2 L775.3 123 L783.4 105 L791.6 123 L799.7 123 L807.9 121 L816 123" fill="none" stroke="#09090b" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M580 121.8 L588.1 120.2 L596.3 119.8 L604.4 119 L612.6 121.4 L620.7 117.4 L628.8 123 L637 122.6 L645.1 123 L653.2 120.2 L661.4 123 L669.5 123 L677.7 123 L685.8 123 L693.9 123 L702.1 120.6 L710.2 117.8 L718.3 123 L726.5 123 L734.6 123 L742.8 119 L750.9 123 L759 122.2 L767.2 123 L775.3 105 L783.4 123 L791.6 123 L799.7 121 L807.9 123 L816 123 L816 124 L580 124 Z" fill="#09090b" fill-opacity="0.06" />
+    <path d="M580 121.8 L588.1 120.2 L596.3 119.8 L604.4 119 L612.6 121.4 L620.7 117.4 L628.8 123 L637 122.6 L645.1 123 L653.2 120.2 L661.4 123 L669.5 123 L677.7 123 L685.8 123 L693.9 123 L702.1 120.6 L710.2 117.8 L718.3 123 L726.5 123 L734.6 123 L742.8 119 L750.9 123 L759 122.2 L767.2 123 L775.3 105 L783.4 123 L791.6 123 L799.7 121 L807.9 123 L816 123" fill="none" stroke="#09090b" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
     <rect x="580" y="136" width="236" height="4" rx="1" fill="#f4f4f5" />
     <rect x="580" y="136" width="213" height="4" rx="1" fill="#09090b" fill-opacity="1" />
